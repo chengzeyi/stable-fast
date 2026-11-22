@@ -1,10 +1,12 @@
 # 🚀Stable Fast
 
-[Blazing Fast FLUX-dev with LoRAs](https://wavespeed.ai/models/wavespeed-ai/flux-dev-lora)
-
-[Blazing Fast Wan 2.1 T2V with LoRAs](https://wavespeed.ai/models/wavespeed-ai/wan-2.1/t2v-480p)
-
-[Blazing Fast Wan 2.1 I2V with LoRAs](https://wavespeed.ai/models/wavespeed-ai/wan-2.1/i2v-480p)
+> **From the author of `stable-fast`:** [WaveSpeedAI](https://wavespeed.ai/?utm_source=github&utm_medium=readme&utm_campaign=stable-fast) — generate AI images and videos in the browser or through one API, no GPU required.
+>
+> [**AI Image Generator**](https://wavespeed.ai/image-generator?utm_source=github&utm_medium=readme&utm_campaign=stable-fast) ·
+> [**AI Video Generator**](https://wavespeed.ai/video-generator?utm_source=github&utm_medium=readme&utm_campaign=stable-fast) ·
+> [**Model catalog & API**](https://wavespeed.ai/models?utm_source=github&utm_medium=readme&utm_campaign=stable-fast) ·
+> [Python SDK](https://github.com/WaveSpeedAI/wavespeed-python) ·
+> [ComfyUI nodes](https://github.com/WaveSpeedAI/wavespeed-comfyui)
 
 ## 🎉Important Announcement🎉
 
@@ -387,3 +389,24 @@ Thanks for __@SuperSecureHuman__ and __@jon-chuang__'s help, benchmarking on A10
 Refer to [doc/troubleshooting.md](doc/troubleshooting.md) for more details.
 
 And you can join the [Discord Channel](https://discord.gg/kQFvfzM4SJ) to ask for help.
+
+## Running models without a local GPU
+
+`stable-fast` speeds up inference on your own NVIDIA GPU. If you don't have one to spare,
+[WaveSpeedAI](https://wavespeed.ai/?utm_source=github&utm_medium=readme&utm_campaign=stable-fast) is a hosted platform for AI image and
+video generation, with a pay-as-you-go API.
+
+- [AI Image Generator](https://wavespeed.ai/image-generator?utm_source=github&utm_medium=readme&utm_campaign=stable-fast) and
+  [AI Video Generator](https://wavespeed.ai/video-generator?utm_source=github&utm_medium=readme&utm_campaign=stable-fast) — run in the browser, no install
+- [Model catalog](https://wavespeed.ai/models?utm_source=github&utm_medium=readme&utm_campaign=stable-fast) — every model has a playground and a copy-paste API snippet
+- From code: `pip install wavespeed` ([Python SDK](https://github.com/WaveSpeedAI/wavespeed-python)),
+  the [JavaScript SDK](https://github.com/WaveSpeedAI/wavespeed-javascript) or the
+  [CLI](https://github.com/WaveSpeedAI/wavespeed-cli)
+- From ComfyUI: [wavespeed-comfyui](https://github.com/WaveSpeedAI/wavespeed-comfyui)
+
+```python
+import wavespeed  # export WAVESPEED_API_KEY=...
+
+output = wavespeed.run("wavespeed-ai/z-image/turbo", {"prompt": "a lighthouse at dawn"})
+print(output["outputs"][0])
+```
